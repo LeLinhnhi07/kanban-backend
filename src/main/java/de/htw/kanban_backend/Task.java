@@ -1,23 +1,35 @@
 package de.htw.kanban_backend;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Task {
-    private String id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String title;
     private String description;
     private String status;
 
-    public Task(String id, String title, String description, String status) {
-        this.id = id;
+    public Task() {
+    }
+
+    public Task(String title, String description, String status) {
         this.title = title;
         this.description = description;
         this.status = status;
     }
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
